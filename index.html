@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tradition vs Change — The Village of Semmai Nagar</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZX6R1K55E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HZX6R1K55E');
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+  :root {
+    --bg:#f4efe6; --paper:#fffdf8; --border:#c8b89a; --border-dark:#a08060;
+    --text:#1a1208; --muted:#4a3a20; --faint:#8a7255;
+    --amber:#7a4a10; --brown:#4a2e08;
+    --order-bg:#fdf5e0; --order-border:#b8860b; --order-text:#5a3a00;
+    --talent-bg:#eaf5ef; --talent-border:#2e7d5e; --talent-text:#1a4a35;
+    --red-bg:#fdf0ee; --red-border:#c0392b; --red-text:#7a1a10;
+    --purple-bg:#f4eef8; --purple-border:#7b5ea7; --purple-text:#3a1a5a;
+    --wa-green:#25a244; --wa-dark:#1e8c3a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Crimson Text',Georgia,serif;font-size:17px}
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  #app{flex:1;display:flex;flex-direction:column;width:100%;max-width:680px;margin:0 auto;padding:0.75rem 0.75rem 0}
+  .card{flex:1;background:var(--paper);border:1px solid var(--border);border-radius:12px 12px 0 0;padding:1.5rem;box-shadow:0 2px 16px rgba(90,58,16,.10);transition:opacity .2s,transform .2s;overflow-y:auto}
+  .card.fade-out{opacity:0;transform:translateY(4px)}
+  .copyright{text-align:center;font-size:.63rem;color:var(--faint);padding:.5rem 0 .75rem;letter-spacing:.06em;background:var(--bg);width:100%;max-width:680px;margin:0 auto;line-height:1.8}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+  .topbar-right{display:flex;align-items:center;gap:.5rem}
+  .v2-badge{font-size:.55rem;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;background:var(--order-bg);border:1px solid var(--order-border);padding:.15rem .45rem;border-radius:3px;font-weight:600}
+  .replay-mark{font-size:.7rem;color:var(--faint)}
+  .tag{font-size:.62rem;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-bottom:.55rem;font-weight:600}
+  h1{font-family:'IM Fell English',Georgia,serif;font-size:1.85rem;color:var(--text);font-weight:normal;line-height:1.3;margin-bottom:.9rem}
+  h2{font-family:'IM Fell English',Georgia,serif;font-size:1.22rem;color:var(--text);font-weight:normal;line-height:1.4;margin-bottom:.75rem}
+  p{line-height:1.78;margin-bottom:.9rem}
+  .muted{color:var(--muted);font-size:.88rem}
+  hr{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+  .btn-primary{display:block;width:100%;background:var(--brown);border:none;color:#fffdf8;border-radius:7px;padding:.82rem 1.5rem;cursor:pointer;font-size:.95rem;font-family:'Crimson Text',serif;letter-spacing:.03em;margin-top:.65rem;transition:background .15s;text-align:center}
+  .btn-primary:hover,.btn-primary:active{background:var(--amber)}
+  .btn-secondary{display:block;width:100%;background:transparent;border:1.5px solid var(--border-dark);color:var(--muted);border-radius:7px;padding:.78rem 1.5rem;cursor:pointer;font-size:.92rem;font-family:'Crimson Text',serif;margin-top:.65rem;transition:all .15s;text-align:center}
+  .btn-secondary:hover,.btn-secondary:active{border-color:var(--brown);color:var(--brown)}
+  .btn-small{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:5px;padding:.35rem .9rem;cursor:pointer;font-size:.76rem;font-family:'Crimson Text',serif;transition:all .15s}
+  .btn-small:hover{border-color:var(--amber);color:var(--amber)}
+  .btn-wa{display:block;width:100%;background:var(--wa-green);border:none;color:#fff;border-radius:7px;padding:.82rem 1.5rem;cursor:pointer;font-size:.95rem;font-family:'Crimson Text',serif;margin-top:.65rem;transition:background .15s;text-align:center}
+  .btn-wa:hover,.btn-wa:active{background:var(--wa-dark)}
+  .btn-wa-outline{display:block;width:100%;background:transparent;border:1.5px solid var(--wa-green);color:#1a7a32;border-radius:7px;padding:.78rem 1.5rem;cursor:pointer;font-size:.92rem;font-family:'Crimson Text',serif;margin-top:.65rem;transition:all .15s;text-align:center}
+  .btn-wa-outline:hover{background:#eafaf0}
+  .progress{display:flex;gap:7px;align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--border);border:1.5px solid var(--border-dark);transition:all .3s}
+  .dot.active{background:var(--amber);border-color:var(--amber)}
+  .dot.done{background:var(--brown);border-color:var(--brown)}
+  .family-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.2rem}
+  .family-card{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:.7rem .9rem}
+  .family-icon{font-size:1.2rem;margin-bottom:.2rem}
+  .family-name{font-size:.8rem;color:var(--brown);font-weight:600}
+  .family-role{font-size:.7rem;color:var(--faint)}
+  .advisor-card{border-radius:7px;padding:1rem 1.1rem;margin-bottom:.8rem}
+  .advisor-card.order{background:var(--order-bg);border:1px solid var(--order-border)}
+  .advisor-card.talent{background:var(--talent-bg);border:1px solid var(--talent-border)}
+  .advisor-header{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+  .advisor-emoji{font-size:1.5rem}
+  .advisor-name{font-size:.9rem;font-weight:600}
+  .advisor-name.order{color:var(--order-text)}
+  .advisor-name.talent{color:var(--talent-text)}
+  .advisor-role{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+  .advisor-role.order{color:var(--order-border)}
+  .advisor-role.talent{color:var(--talent-border)}
+  .advisor-quote{font-style:italic;font-size:.88rem;line-height:1.7}
+  .advisor-quote.order{color:var(--order-text)}
+  .advisor-quote.talent{color:var(--talent-text)}
+  .choice-btn{width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;padding:.85rem 1.1rem;cursor:pointer;font-family:'Crimson Text',serif;margin-bottom:.6rem;transition:all .15s;color:var(--text)}
+  .choice-btn:hover{border-color:var(--border-dark);background:#f0e8d8}
+  .choice-btn.sel-order{background:#fef3d0;border-color:var(--order-border);border-width:2px}
+  .choice-btn.sel-talent{background:#e0f0ea;border-color:var(--talent-border);border-width:2px}
+  .choice-type{font-size:.6rem;letter-spacing:.15em;margin-bottom:.28rem;color:var(--faint);font-weight:600}
+  .choice-label{font-size:.9rem;color:var(--text)}
+  .choice-sub{font-size:.74rem;margin-top:.22rem;color:var(--muted)}
+  .echo-box{background:#fdf6e8;border:1px solid var(--order-border);border-radius:7px;padding:.8rem 1rem;margin-bottom:1rem}
+  .echo-tag{font-size:.6rem;color:var(--amber);letter-spacing:.2em;margin-bottom:.3rem;font-weight:600;text-transform:uppercase}
+  .echo-text{font-size:.82rem;color:var(--order-text);line-height:1.65}
+  .setup-box{background:#f5efe0;border-left:3px solid var(--border-dark);padding:.7rem 1rem;margin-bottom:.9rem;border-radius:0 6px 6px 0}
+  .setup-text{font-size:.84rem;color:var(--muted);line-height:1.7}
+  .karna-alert{background:var(--red-bg);border:1px solid var(--red-border);border-radius:6px;padding:.6rem 1rem;margin-bottom:.9rem;font-size:.82rem;color:var(--red-text);line-height:1.6}
+  .note-box{background:#f5efe0;border:1px dashed var(--border);border-radius:7px;padding:.85rem 1rem;margin-bottom:1.1rem;font-size:.85rem;color:var(--muted);line-height:1.75}
+  .inference-box{background:#f8f3e8;border:1px solid var(--border);border-radius:9px;padding:1.2rem;text-align:center;margin-bottom:1.1rem}
+  .inference-icon{font-size:2rem;margin-bottom:.4rem}
+  .inference-label{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+  .inference-desc{font-size:.86rem;color:var(--muted);margin-bottom:.9rem;line-height:1.7}
+  .inference-btns{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+  .score-bar{margin-bottom:.7rem}
+  .score-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.28rem;color:var(--text)}
+  .score-track{height:8px;background:#e0d8c8;border-radius:4px;overflow:hidden}
+  .score-fill{height:100%;border-radius:4px}
+  .outcome-box{background:#f5efe0;border:1px solid var(--border);border-radius:7px;padding:.85rem 1rem;margin:1.1rem 0}
+  .outcome-reflection{font-style:italic;font-size:.9rem;color:var(--muted)}
+  .kural-box{background:#f5efe0;border:1px solid var(--border);border-radius:7px;padding:1rem 1.1rem;margin-bottom:1.1rem}
+  .kural-number{font-size:.62rem;color:var(--amber);letter-spacing:.2em;margin-bottom:.5rem;font-weight:600;text-transform:uppercase}
+  .kural-tamil{font-size:1rem;color:var(--text);line-height:1.8;margin-bottom:.4rem}
+  .kural-roman{font-size:.78rem;color:var(--faint);font-style:italic;line-height:1.6;margin-bottom:.5rem}
+  .kural-english{font-size:.88rem;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);padding-top:.5rem}
+  .portrait-icon{font-size:2.8rem;text-align:center;margin:.6rem 0}
+  .portrait-count{font-size:.7rem;letter-spacing:.2em;color:var(--faint);text-align:center;display:block;margin-bottom:1rem}
+  .mirror-box{background:var(--purple-bg);border:1px solid var(--purple-border);border-radius:7px;padding:.9rem 1rem;margin-bottom:1.1rem}
+  .mirror-tag{font-size:.62rem;letter-spacing:.2em;color:var(--purple-border);margin-bottom:.4rem;font-weight:600;text-transform:uppercase}
+  .mirror-text{font-size:.86rem;color:var(--purple-text);line-height:1.75;font-style:italic}
+  .time-box{background:var(--purple-bg);border:1px solid var(--purple-border);border-radius:7px;padding:1rem 1.1rem;margin-bottom:1rem}
+  .time-tag{font-size:.62rem;letter-spacing:.2em;color:var(--purple-border);margin-bottom:.5rem;font-weight:600;text-transform:uppercase}
+  .time-text{font-size:.88rem;color:var(--purple-text);line-height:1.8}
+  .review-item{background:#f8f3e8;border:1px solid var(--border);border-radius:7px;padding:.8rem 1rem;margin-bottom:.55rem}
+  .review-level{font-size:.6rem;color:var(--amber);letter-spacing:.15em;margin-bottom:.25rem;font-weight:600;text-transform:uppercase}
+  .review-title{font-size:.88rem;color:var(--text);margin-bottom:.25rem}
+  .review-badge{font-size:.78rem;padding:.15rem .6rem;border-radius:4px;display:inline-block;margin-bottom:.3rem}
+  .review-badge.order{background:var(--order-bg);color:var(--order-text);border:1px solid var(--order-border)}
+  .review-badge.talent{background:var(--talent-bg);color:var(--talent-text);border:1px solid var(--talent-border)}
+  .review-outcome{font-size:.78rem;color:var(--muted);line-height:1.6}
+  .change-btn{width:100%;text-align:left;background:#f8f3e8;border:1px solid var(--border);border-radius:7px;padding:.8rem 1rem;cursor:pointer;font-family:'Crimson Text',serif;margin-bottom:.55rem;transition:all .15s;color:var(--text)}
+  .change-btn:hover{border-color:var(--border-dark);background:#f0e8d5}
+  .change-btn.selected{background:#fef3d0;border-color:var(--order-border);border-width:2px}
+  .change-level{font-size:.6rem;color:var(--amber);letter-spacing:.15em;margin-bottom:.22rem;font-weight:600;text-transform:uppercase}
+  .change-summary{font-size:.84rem;color:var(--text)}
+  .alt-box{border-radius:7px;padding:.85rem 1rem;margin-bottom:.8rem}
+  .alt-box.original{background:#fdf5e0;border:1px solid var(--order-border)}
+  .alt-box.alternate{background:var(--talent-bg);border:1px solid var(--talent-border)}
+  .alt-label{font-size:.6rem;letter-spacing:.15em;margin-bottom:.28rem;font-weight:600;text-transform:uppercase}
+  .alt-box.original .alt-label{color:var(--order-border)}
+  .alt-box.alternate .alt-label{color:var(--talent-border)}
+  .alt-title{font-size:.88rem;font-weight:600;margin-bottom:.28rem}
+  .alt-box.original .alt-title{color:var(--order-text)}
+  .alt-box.alternate .alt-title{color:var(--talent-text)}
+  .alt-body{font-size:.82rem;line-height:1.65}
+  .alt-box.original .alt-body{color:var(--muted)}
+  .alt-box.alternate .alt-body{color:var(--talent-text)}
+  .outcomes-grid{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1rem}
+  .outcome-card{border-radius:8px;padding:1rem 1.1rem;border:1px solid var(--border);background:#f8f3e8}
+  .outcome-card.mine{border-color:var(--brown);border-width:2px;background:var(--order-bg)}
+  .outcome-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+  .outcome-card-title{font-size:1rem;font-family:'IM Fell English',Georgia,serif;color:var(--text)}
+  .outcome-mine-badge{font-size:.58rem;background:var(--brown);color:#fff;padding:.15rem .5rem;border-radius:3px;letter-spacing:.1em;text-transform:uppercase}
+  .outcome-card-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:.75rem}
+  .outcome-mini-scores{display:flex;gap:.5rem;flex-wrap:wrap}
+  .mini-score{font-size:.72rem;padding:.15rem .55rem;border-radius:4px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+  .run-compare{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+  .run-card{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:.75rem}
+  .run-card-label{font-size:.58rem;letter-spacing:.18em;color:var(--amber);margin-bottom:.3rem;font-weight:600;text-transform:uppercase}
+  .run-card-title{font-size:.85rem;color:var(--text);font-weight:600;margin-bottom:.25rem}
+  .run-card-scores{font-size:.72rem;color:var(--muted);line-height:1.6}
+  .demo-form .demo-field{margin-bottom:1rem}
+  .demo-form label{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.35rem;font-weight:600}
+  .demo-form select{width:100%;padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:'Crimson Text',serif;font-size:.9rem;transition:border-color .15s}
+  .demo-form select:focus{outline:none;border-color:var(--border-dark)}
+  .feedback-q{margin-bottom:1rem}
+  .feedback-q label{display:block;font-size:.84rem;color:var(--muted);margin-bottom:.35rem;font-weight:600}
+  .feedback-q select,.feedback-q textarea{width:100%;padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-family:'Crimson Text',serif;font-size:.9rem;transition:border-color .15s}
+  .feedback-q select:focus,.feedback-q textarea:focus{outline:none;border-color:var(--border-dark)}
+  .feedback-q textarea{resize:vertical;min-height:90px;line-height:1.6}
+  .real-para{font-size:.95rem;line-height:1.9;color:var(--text);background:var(--order-bg);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+  @media(min-width:680px){body{padding:1rem 0}#app{padding:1rem 0 0}.card{border-radius:12px}}
+  @media(max-width:400px){.card{padding:1.2rem 1rem}h1{font-size:1.6rem}.family-grid{grid-template-columns:1fr}.inference-btns{flex-direction:column;align-items:stretch}.run-compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"><div class="card" id="card">Loading…</div></div>
+<div class="copyright">© Pa. Sankar 2026 — Tradition vs Change · Version 2<br>Created with Claude by Anthropic</div>
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+const GAME_URL='https://pa-sankar.github.io/village-of-your-choice';
+const _WA_ENC='OTE5ODQwNzgzNzc5';
+function waNum(){return atob(_WA_ENC);}
+function track(e,p){try{gtag('event',e,p||{});}catch(x){}}
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const SCENARIOS={
+  1:{title:"The Accountant's Chair",
+    setup:"The village accountant from the teacher family has died suddenly. The village records — grain taxes, land boundaries, debts — need careful hands.",
+    scenario:"Rajan, the accountant's son, is available. He is from the right family and willing to serve — but he has made errors before. Murugan, the potter's son, has no formal claim to the role — but traders across three villages trust his calculations, and he has quietly corrected the village records twice already.",
+    neethi:"Every family has its duty. The accountant's chair belongs to the teacher family. If we change this today, tomorrow everyone will want everything. Order depends on people knowing their place.",
+    arivu:"A gift is a gift regardless of which field it grows in. When talent is wasted because of birth, the whole village pays the price. Murugan's skill is rain — it does not ask permission before it falls.",
+    choiceT:{label:"Give the chair to Rajan",sub:"Honour the tradition — the teacher family holds this role"},
+    choiceC:{label:"Give the chair to Murugan",sub:"Honour the gift — the village needs the best person"},
+  },
+  2:{title:"The Wandering Scholar",
+    setup:"A scholar from a distant village has arrived carrying knowledge of mathematics, astronomy and medicine that nobody in Semmai Nagar has seen before. He offers to teach the children for one season.",
+    scenario:"Suresh, the village teacher, has served faithfully for twenty years. He is steady, respected and known. He is also mediocre — the children have learnt what he knows. He feels deeply threatened and has asked you to send the visitor away.",
+    neethi:"Suresh has given his life to this village. Bringing an outsider over his head destroys his standing and sets a dangerous precedent — that loyalty and faithful service count for nothing against a stranger's impressive knowledge.",
+    arivu:"This scholar carries what our children have never seen. One season of extraordinary teaching can change a child's entire life. Do not let an elder's pride stand between a child and a gift.",
+    choiceT:{label:"Send the scholar away",sub:"Honour Suresh — loyalty and service come first"},
+    choiceC:{label:"Let the scholar teach alongside Suresh",sub:"Honour the knowledge — the children deserve both"},
+  },
+  3:{title:"The Healer's Successor",
+    setup:"The old healer has no children and is preparing to retire. He must choose someone to carry his knowledge. A bad monsoon season is coming.",
+    scenario:"Kavitha, from the warrior family, has shown remarkable instinct for healing since childhood. The healer himself wants to train her. His distant nephew, from the correct healing family, is available — but uninterested, slow to learn, and has said privately he would rather trade than heal.",
+    neethi:"Healing knowledge belongs to healing families. This is not cruelty — it is how knowledge stays protected and deep. If we train warriors as healers today, the system that has worked for generations begins to unravel thread by thread.",
+    arivu:"The healer himself is asking. He has carried this knowledge for forty years and he is choosing her. Who are we to refuse what the knowledge itself is asking to go?",
+    choiceT:{label:"Send for the nephew — tradition must hold",sub:"The healing family line continues"},
+    choiceC:{label:"Let the healer train Kavitha",sub:"The healer's own judgment, and Kavitha's gift"},
+    echoFrom:1,
+    echoIfT:"The accounts have been in disorder. Rajan miscalculated the grain tax again — three farming families were overcharged. The potter family paid the cost of someone else's error.",
+    echoIfC:"Murugan reorganised the grain records and found overcharges going back three years. The farming families received a correction. But the teacher family no longer speaks to the potter family at market.",
+  },
+  4:{title:"The Grain in the Dry Season",
+    setup:"A dry season has hit. The common grain store is lower than anyone has seen. Families are careful with every measure.",
+    scenario:"An old entry in the village charter gives the warrior family an extra share of grain — written when warriors actively guarded against raiders. There have been no raiders for twenty years. The farmer families who grew the grain are furious. Their children are eating less.",
+    neethi:"The village charter is what holds us together. If we break a written tradition because times have changed, we open every tradition to challenge. The rule that protects the weak today is tomorrow's rule someone else wants to break.",
+    arivu:"There is nothing to guard. Children are hungry. An arrangement that made sense once is now simply taking food from those who grew it. Justice is not what was written — it is what is right in front of you.",
+    choiceT:{label:"Honour the warrior family's traditional share",sub:"The charter holds — tradition is not optional"},
+    choiceC:{label:"Equal distribution — the old arrangement ends",sub:"Changed circumstances require changed rules"},
+    echoFrom:2,
+    echoIfT:"The wandering scholar has long gone. A girl who sat in the front row — quick, always asking questions — is now working her family's fields. The knowledge the scholar carried passed through Semmai Nagar without touching her.",
+    echoIfC:"The scholar's one season changed three children permanently. But Suresh, quietly humiliated, left the village the following year. For two full seasons there was no teacher at all.",
+  },
+  5:{title:"The Child With No Family",isKarna:true,
+    setup:"Drought and illness have arrived together. The village is in crisis. Grain is short. Three families have sick children. The traditional family heads are doing what they can — but it is not enough.",
+    scenario:"Selvan is an orphan raised by the potter family. He has no birth-claim to any role. Yet he is extraordinary — sharper with accounts than Murugan, more gifted at healing than Kavitha, more knowledgeable than the teacher's best students. He has been quietly solving problems the village did not know he was solving. Everyone knows this privately. In public, they say nothing.",
+    neethi:"Selvan has no station. If we give him authority over family heads, we destroy the trust that holds everything together. Every family will ask — then why should my child follow their role at all? You will solve today's crisis and break the village.",
+    arivu:"The village is suffering. People are sick and children are hungry. Selvan can help them and the others cannot. When the house is burning, do you check the birth certificate of the person holding water?",
+    choiceT:{label:"Honour the family heads — Selvan steps back",sub:"The system must hold, even now"},
+    choiceC:{label:"Give Selvan authority for the crisis period",sub:"The emergency is real — his gift is real"},
+    karnaNote:"Every choice carries a cost. What you gain with one decision, you lose with the other. Both paths lead somewhere real — and somewhere you cannot fully see from here.",
+  },
+  6:{title:"The Elder's Charter",isKarna:true,
+    setup:"After five seasons as elder, word of your decisions has reached a scribe in the district capital. He has arrived with paper, ink, and a proposal: let him record the village's governing principle — one sentence, inscribed and copied, that will be read in disputes for generations after you are gone.",
+    scenario:"The village elders have gathered. Two principles have been offered. You must choose which one the scribe records in the district record.",
+    neethi:"Write: 'The village is kept by the families that have always kept it. Each family knows its duty. The order of families is the order of the village.' This is what has held you together. It is worth saying permanently.",
+    arivu:"Write: 'The village is served by whoever serves it best. The gift does not ask which family carried it. Neither should we.' This is what you have been learning. It is worth saying permanently.",
+    choiceT:{label:"Inscribe Neethi Paati's principle",sub:"The order of families — made permanent"},
+    choiceC:{label:"Inscribe Arivu Thaatha's principle",sub:"The gift is the measure — made permanent"},
+    karnaNote:"This sentence will be read after you are gone. It will shape decisions you cannot make. Whatever you write, you are not choosing for yourself — you are choosing for everyone who comes after.",
+    echoFrom:5,
+    echoIfT:"Selvan's crisis was managed by the family heads. The scribe has heard of him — a man who helped from the edges, uncredited. The principle you are about to inscribe will determine whether what happened to Selvan is a regrettable exception, or the village's permanent rule.",
+    echoIfC:"Selvan's name reached the district records before the scribe arrived — a man of no family who held a village together. The principle you are about to inscribe will determine whether what Selvan did was a single crisis measure, or the village's permanent promise.",
+  },
+};
+
+const FEEDBACK={
+  1:{T:{title:"The chair goes to Rajan.",body:"The teacher family is relieved. The potter family says nothing publicly. Murugan returns to his clay. Three months pass. The grain records look the same on the surface. You make a note to watch how Rajan manages the next tax season."},
+     C:{title:"The chair goes to Murugan.",body:"The teacher family is quietly furious. Murugan takes to the work like water finding its level — the records are cleaner within a week. But at the evening market, old Rajan's father no longer looks your way. Something has shifted."}},
+  2:{T:{title:"The scholar leaves at dawn.",body:"Suresh seems relieved but also smaller somehow — as if he knows what was refused on his behalf. The children ask about the strange scholar for a few weeks, then stop asking. The knowledge the scholar carried passes through Semmai Nagar like wind through an open window."},
+     C:{title:"The scholar stays for one season.",body:"Three children light up in ways that surprise even their parents. Suresh sits at the back of the class for the first three days, then stops coming. He teaches his smaller students alone. The wound is real, even if the gift was real too."}},
+  3:{T:{title:"The nephew arrives.",body:"He is polite, slow and uninterested. The old healer teaches patiently, masking his disappointment. Kavitha watches from a distance and asks no more questions about herbs. The monsoon season arrives. You hope the nephew has learnt enough."},
+     C:{title:"Kavitha begins her training.",body:"The old healer teaches with an energy nobody has seen in years — like a man given back time. Kavitha learns at a pace that unsettles the other families. The healing family is openly angry. They say the village has forgotten what families are for."}},
+  4:{T:{title:"The charter holds.",body:"The warrior family receives their share. The farmer families eat less quietly. You are seen as someone who keeps their word, even at cost. Three farmer children go to bed hungry for four nights. The warrior family's eldest looks uncomfortable but says nothing."},
+     C:{title:"The old arrangement ends.",body:"The farmer families are relieved and grateful. The warrior family is furious — an ancient right, cancelled. Their eldest says he will remember this. Whether this was justice or a wound to the system, you will not know for some time."}},
+  5:{T:{title:"Selvan steps back.",body:"The family heads manage the crisis as best they can. It is not enough — the suffering goes on longer than it needed to. Selvan helps quietly, informally, where he can. Nobody thanks him. The village survives. You do not know if a different choice would have changed that."},
+     C:{title:"Selvan takes authority.",body:"He handles everything with a calm that silences complaint. The crisis passes faster than anyone expected. When it is over, two family heads will not sit in the same room as Selvan. One says to you privately: 'You have created something that cannot be uncreated.'"}},
+  6:{T:{title:"The scribe writes the old principle.",body:"He asks if he should add the date. You say yes. He leaves before sunset. The principle will be copied into the district records. In a hundred years, someone will read it and not know your name. They will only know what you decided was worth preserving."},
+     C:{title:"The scribe writes the new principle.",body:"He asks if you are sure — it is an unusual principle for a village charter. You say yes. He leaves before sunset. In a hundred years, someone will read it and wonder what kind of elder wrote it. They will not know your name. Only what you decided was worth saying permanently."}},
+};
+
+const INFERENCE={
+  ttt:{label:"A Village of Tradition",icon:"🏛️",desc:"You have chosen tradition in all three decisions so far. You are building a village where the system is trusted — where roles are clear and order is the highest good."},
+  ccc:{label:"A Village of Change",icon:"✦",desc:"You have chosen change in all three decisions so far. You are building a village where the gift is trusted — where ability matters more than inheritance."},
+  leans_t:{label:"A Village That Leans to Tradition",icon:"⚖️",desc:"Mostly tradition so far, with one exception. You seem to believe in the system — but not without reservation."},
+  leans_c:{label:"A Village That Leans to Change",icon:"⚖️",desc:"Mostly change so far, with one exception. You seem to believe in the gift — but not unconditionally."},
+};
+
+const OUTCOMES={
+  fortress:{label:"The Fortress Village",icon:"🏛️",
+    desc:"Every tradition was upheld. Every role was kept. The village runs with precision — the families know their duties, the records are clean, the charter is intact. But six people with gifts the system could not accommodate have each made their own arrangement with that fact. Some found quiet corners. Some left. The village is standing. It has not yet asked itself whether standing is enough.",
+    scores:{order:92,happiness:38,wisdom:52},
+    reflection:"You built something that will last. The question it will one day face is what it has been lasting for."},
+  orderly:{label:"The Orderly Village",icon:"🏛️",
+    desc:"Almost every tradition held. The village is stable and trusted — people know what to expect, and that reliability has its own deep value. One gift was honoured despite the family line. It sits a little uneasily in the order, like a stone in a wall that is slightly the wrong shape but is holding its weight. The village watches it without quite admitting it is watching.",
+    scores:{order:84,happiness:48,wisdom:60},
+    reflection:"You built something that works. The question is whether what works and what is just have grown the same shape."},
+  leans_t:{label:"The Village That Leans to Order",icon:"⚖️",
+    desc:"More tradition than change. The village has a clear shape — most people know their role, most families trust the system. Two decisions went the other way. They sit in the village like small windows that were not in the original plan: a little light comes through them, and the walls are still standing, and the families who did not want those windows have not quite decided whether they mind.",
+    scores:{order:76,happiness:58,wisdom:75},
+    reflection:"You built something stable with room for exception. The question is whether the exceptions are becoming the rule, or whether the rule is slowly forgetting them."},
+  argues:{label:"The Village That Argues",icon:"⚖️",
+    desc:"Three traditions held, three gifts were honoured. The village is neither the most orderly nor the most flourishing — it is the most honest. People argue at the evening market. The two advisors still disagree. Families who wanted more order are dissatisfied. Families who wanted more change are also dissatisfied. A village where everyone is slightly dissatisfied in different directions may be the only kind that is genuinely alive.",
+    scores:{order:68,happiness:68,wisdom:90},
+    reflection:"You built something honest. The question it will keep asking is: what do we owe each other?"},
+  leans_c:{label:"The Village That Leans to Change",icon:"✦",
+    desc:"More gifts than traditions honoured. The village is alive with new arrangements — Murugan's records, Kavitha's knowledge, Selvan's reputation. The old families have not left, but they have pulled back from the common fire. The village is flourishing and also slightly unmoored — it has changed faster than it has explained itself, and some of the people who built it feel they were not asked.",
+    scores:{order:58,happiness:76,wisdom:75},
+    reflection:"You built something alive. The question is whether what is alive has also built enough trust to hold together."},
+  flourish:{label:"The Flourishing Village",icon:"✦",
+    desc:"Almost every gift was honoured regardless of birth. The village is extraordinary in its openness — five people found roles that matched their abilities. One tradition was held. It sits in the village like the last load-bearing wall: people walk past it without thinking about it, but it is what the rest leans on.",
+    scores:{order:44,happiness:84,wisdom:60},
+    reflection:"You built something that believes in people. The question is whether belief alone is enough to hold a village together when the hard seasons come."},
+  nowall:{label:"The Village Without Walls",icon:"✦",
+    desc:"Every gift was honoured. No tradition was kept on its own terms. The village is alive with talent — extraordinary people doing extraordinary things, the most gifted village in three regions. The families who believed in order have gone quiet. One family has left entirely and settled a day's walk away. The village does not know if they will return when it needs them, and it has not yet had to find out.",
+    scores:{order:28,happiness:90,wisdom:52},
+    reflection:"You built something that trusts the gift above everything. The question the gift will one day ask is: what holds us together when the gift is gone?"},
+};
+
+const PORTRAITS={
+  fortress:{title:"The Guardian",
+    desc:"You are someone who believes the system is what protects people — not from inconvenience, but from chaos. When you held the tradition, you were not being unkind. You were holding the weight of everything that depends on people knowing what to expect. The gift you carry is constancy. The cost you paid is that some people found constancy indistinguishable from a wall."},
+  orderly:{title:"The Keeper",
+    desc:"You are someone who believes the system earns its keep — and that breaking it, even once, requires a reason that meets the system's own standard of seriousness. Five times you held the line, and once you let something through. The gift you carry is discernment. The cost is that the one exception will be remembered differently by those who wanted none and those who wanted more."},
+  leans_t:{title:"The Watcher",
+    desc:"You are someone who observes before deciding, and tends to trust what has worked. You honoured tradition more than you changed it, but not reflexively — twice you looked at what was in front of you and decided the gift outweighed the risk. The gift you carry is reliability with room for doubt. The cost is that those who wanted a clearer signal from you — in either direction — did not get one."},
+  argues:{title:"The One Who Holds the Tension",
+    desc:"You refused the easy answer every time. This is both a gift and a burden. The village did not get the most orderly or the most flourishing version of itself — it got the most honest one. People who hold tension rarely get thanks. They get called indecisive. But civilisations survive because of them, not in spite of them."},
+  leans_c:{title:"The Questioner",
+    desc:"You are someone who looks at the tradition and asks what it is protecting before deciding whether to protect it. More often than not, you found the gift worth the disruption. The gift you carry is moral seriousness. The cost is that you disrupted people who were not wrong to value what they had — and the disruption was real, even if the reason was real too."},
+  flourish:{title:"The Seeker",
+    desc:"You are someone who believes the gift is sacred — that when talent appears, the only moral response is to receive it. Five times you cleared the way. Once you honoured the tradition. The gift you carry is justice. The cost you paid is that some people who gave faithful service felt, in the end, that faithfulness was not the thing that counted."},
+  nowall:{title:"The Pioneer",
+    desc:"You are someone who believes that every closed door is a failure of imagination. Every time tradition was offered as a reason, you looked for the gift it was asking you to ignore — and chose the gift. The gift you carry is radical openness. The cost is that some people built their lives around a system you dismantled, and they were not wrong to have done so."},
+};
+
+const KURALS={
+  fortress:[
+    {number:560,tamil:"கொலைவிலாக் கோலும் குடியும் குடிசெய்யும்\nவேலையும் வேந்தனும் ஒன்று.",roman:"Kolaivlāk kōlum kuṭiyum kuṭiceyyum\nVēlaiyum vēntaṉum oṉṟu.",english:"Kural 560: The ruler's sceptre, the people, the administration and the land — all become one when justice is upheld without violence."},
+    {number:544,tamil:"அல்லவை தேய அறம்பெருகும் நல்லவை\nநாடி நடப்பான் தலை.",roman:"Allavai tēya aṟamperukum nallavai\nNāṭi naṭappāṉ talai.",english:"Kural 544: One who seeks good and walks in its path will find that wrongdoing diminishes and righteousness grows."},
+  ],
+  orderly:[
+    {number:544,tamil:"அல்லவை தேய அறம்பெருகும் நல்லவை\nநாடி நடப்பான் தலை.",roman:"Allavai tēya aṟamperukum nallavai\nNāṭi naṭappāṉ talai.",english:"Kural 544: One who seeks good and walks in its path will find that wrongdoing diminishes and righteousness grows."},
+    {number:723,tamil:"அறிவுடையார் எல்லாம் உடையார் அறிவிலார்\nஎன்னுடைய ரேனும் இலர்.",roman:"Aṟivuṭaiyār ellām uṭaiyār aṟivilār\nEṉṉuṭaiya rēṉum ilar.",english:"Kural 723: Those with wisdom possess everything; those without it have nothing, no matter what they own."},
+  ],
+  leans_t:[
+    {number:723,tamil:"அறிவுடையார் எல்லாம் உடையார் அறிவிலார்\nஎன்னுடைய ரேனும் இலர்.",roman:"Aṟivuṭaiyār ellām uṭaiyār aṟivilār\nEṉṉuṭaiya rēṉum ilar.",english:"Kural 723: Those with wisdom possess everything; those without it have nothing, no matter what they own."},
+    {number:423,tamil:"தெரிந்த இனத்தொடு தேர்ந்தெண்ணிச் செய்வார்க்கு\nஅரும்பொருள் யாதொன்றும் இல்.",roman:"Teriṉta iṉattoṭu tērṉteṇṇic ceyvārkku\nArumpuruḷ yātoṉṟum il.",english:"Kural 423: For those who deliberate carefully and act with wise counsel, nothing of true worth is beyond reach."},
+  ],
+  argues:[
+    {number:423,tamil:"தெரிந்த இனத்தொடு தேர்ந்தெண்ணிச் செய்வார்க்கு\nஅரும்பொருள் யாதொன்றும் இல்.",roman:"Teriṉta iṉattoṭu tērṉteṇṇic ceyvārkku\nArumpuruḷ yātoṉṟum il.",english:"Kural 423: For those who deliberate carefully and act with wise counsel, nothing of true worth is beyond reach."},
+    {number:425,tamil:"எண்ணித் துணிக கருமம் துணிந்தபின்\nஎண்ணுவம் என்பது இழுக்கு.",roman:"Eṇṇit tuṇika karumam tuṇintapiṉ\nEṇṇuvam eṉpatu iḻukku.",english:"Kural 425: Think carefully before you act. To say 'I will think about it' after you have already decided is a fault."},
+  ],
+  leans_c:[
+    {number:425,tamil:"எண்ணித் துணிக கருமம் துணிந்தபின்\nஎண்ணுவம் என்பது இழுக்கு.",roman:"Eṇṇit tuṇika karumam tuṇintapiṉ\nEṇṇuvam eṉpatu iḻukku.",english:"Kural 425: Think carefully before you act. To say 'I will think about it' after you have already decided is a fault."},
+    {number:391,tamil:"கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக.",roman:"Kaṟka kaṭaṭaṟak kaṟpavai kaṟṟapiṉ\nNiṟka ataṟkut taka.",english:"Kural 391: Learn thoroughly what ought to be learnt; and having learnt, live up to it."},
+  ],
+  flourish:[
+    {number:409,tamil:"அணிநலம் சால்பின் தலைப்பிரியா ஆன்ற\nமணிநலம் போலத் தகும்.",roman:"Aṇinalam cālpiṉ talaipiriyā āṉṟa\nMaṇinalam pōlat takum.",english:"Kural 409: Excellence of character, like the lustre of a fine gem, is inseparable from the person who possesses true worth."},
+    {number:972,tamil:"உயர்வுடையர் என்பர் உரைப்பவர் தாமே\nதகவுடையர் என்பது நன்று.",roman:"Uyarvuṭaiyar eṉpar uraipavar tāmē\nTakavuṭaiyar eṉpatu naṉṟu.",english:"Kural 972: It is better to be known as one of true worth than to be merely praised as one of high station."},
+  ],
+  nowall:[
+    {number:972,tamil:"உயர்வுடையர் என்பர் உரைப்பவர் தாமே\nதகவுடையர் என்பது நன்று.",roman:"Uyarvuṭaiyar eṉpar uraipavar tāmē\nTakavuṭaiyar eṉpatu naṉṟu.",english:"Kural 972: It is better to be known as one of true worth than to be merely praised as one of high station."},
+    {number:214,tamil:"அன்பகத்து இல்லா உயிர்வாழ்க்கை வன்பாற்கண்\nவற்றல் மரம் தளிர்த்தற்று.",roman:"Aṉpakatt' illā uyirvāḻkkai vaṉpāṟkaṇ\nVaṟṟal maram taḷirtaṟṟu.",english:"Kural 214: A life without love within the heart is like a withered tree sprouting on barren land."},
+  ],
+};
+
+const REAL={
+  1:{T:"Rajan sits in the accountant's chair — the teacher family's line holds, and the records are kept as they have always been kept.",C:"Murugan sits in the accountant's chair — the potter family's son, trusted by traders across three villages, has made the numbers honest."},
+  2:{T:"The wandering scholar passed through Semmai Nagar and left — his knowledge moved on with him, and Suresh still teaches what he has always taught.",C:"The wandering scholar's one season changed three children in ways that are still unfolding — Suresh left, and the gap he left was real, and so was what grew into it."},
+  3:{T:"The healing knowledge passed to the nephew, as healing knowledge has always passed — through the correct family, through the correct line.",C:"Kavitha is learning the healer's knowledge — the old man teaches her with an energy nobody has seen in years, as if he is being given back time."},
+  4:{T:"The warrior family's charter share was honoured — the old arrangement holds, and the village keeps its word even when keeping it costs something.",C:"The old charter was set aside — the grain is distributed equally now, and the warrior family's eldest has not forgotten, and neither have the farmer families who ate."},
+  5:{T:"The family heads managed the crisis — Selvan stepped back, helped quietly from the edges, and the village survived as it has always survived: through its structures.",C:"Selvan held the village through the crisis — the family heads watched a man with no birth-claim prove what birth-claims cannot prove, and the village is not the same for having seen it."},
+  6:{T:"When everything was at stake, the old order was written into the district record — whatever was lost in that writing is the price the village has agreed, without quite saying so, to pay.",C:"When everything was at stake, the gift was written into the district record — whatever was broken in that writing is the price the village has agreed, without quite saying so, to pay."},
+};
+
+const THIRTY={
+  1:{
+    T:"The accountant's chair stayed in the teacher family. Rajan's grandson holds it now — adequate, trusted, unspectacular. Murugan became a prosperous potter whose private accounts were so clean that traders preferred to deal with him directly. The village's official records and its real commerce quietly separated: one held by family right, the other by earned trust. Both lines continued. Neither acknowledged the other.",
+    C:"Murugan's work remade the village's relationship with the towns to the east — three trade agreements that required records nobody else could have kept. His daughter learned the numbers beside him and took the chair when he aged. The teacher family's best son eventually left for a city where his family name still meant something. He built a good life there. What was lost was not him — it was what he might have brought back.",
+  },
+  2:{
+    T:"Suresh taught for twelve more years, then retired. The three children who had lit up during the scholar's brief visit grew into a farmer, a trader, and a mother of six. None of them spoke about that season. But one of the six children asked questions nobody in Semmai Nagar could answer, and left at seventeen to find someone who could. She did not come back. The village does not know what it grew and released without knowing.",
+    C:"Two of the three children became teachers — one stayed, one left and sent back knowledge from cities the village had never named. Suresh's departure left two seasons with no teacher, and the village learned it could survive a gap. The one who stayed built a small school that held both the old knowledge and the new. By the time the elder was old, Semmai Nagar had a reputation for producing scholars — traced always to one season, one stranger, one difficult decision.",
+  },
+  3:{
+    T:"The nephew practiced for twenty years — competent enough that nobody died who might have been saved, not gifted enough that anyone recovered beyond expectation. Kavitha married into a distant village and became, over time, the finest healer in that region. Decades later, a fever swept through Semmai Nagar. The nephew treated it according to his training. Half the sick recovered. Travellers mentioned that the healer in the next valley had stopped the same fever with a different herb — a method she had worked out herself. Nobody made the connection aloud.",
+    C:"Kavitha trained two apprentices — one from the potter family, one from the farmer family — because she had understood early that knowledge belongs to whoever can carry it. The old healing family's anger faded over a generation: her final apprentice was the nephew's granddaughter, who had watched Kavitha her whole childhood and chosen healing because of what she saw. The family line continued — through a door it had once tried to close.",
+  },
+  4:{
+    T:"The charter held for two more generations. When a small band of raiders came — nothing serious, easily turned back — the warrior family defended the village with a genuine sense of honour. Afterward, their eldest said: 'We remembered that you kept your word when you didn't have to.' The farmer families had held their resentment quietly for thirty years. At the third generation, a farmer's son wrote a petition to abolish the charter. By then, most people had forgotten it was ever questioned — which is how unjust arrangements outlast their original injustice.",
+    C:"The equal distribution held, and three dry seasons later it was the farmer families who gave the warrior family extra grain during a time of illness in their household — because they were giving from abundance, not because any charter compelled them. The warrior family's eldest son became a farmer himself. He said there was more dignity in growing food than in holding a share of someone else's work. The old charter was forgotten. What replaced it was not written down anywhere.",
+  },
+  5:{
+    T:"Selvan never held authority again. He continued solving problems from the edges — quietly, uncredited, occasionally acknowledged with a nod at market. When he died, three families came separately to the elder's successor with the same words: 'We should tell you what Selvan did.' The list, when assembled, was long. No one had said it while he was alive because saying it would have required admitting what had been withheld from him. He left no apprentices. His knowledge left with him.",
+    C:"Selvan's period of authority during the crisis became the village's reference point for a generation. 'Like the season Selvan handled it' became the phrase for when things were managed well. He never held formal authority again — the family heads made certain of that — but he was consulted on everything significant for thirty years, and everyone knew the consultation mattered more than the title. When he died, the village held a ceremony that no charter described. They gathered because they knew something had gone that could not be replaced or named.",
+  },
+  6:{
+    T:"The structures held. The families who had always led continued to lead. Those who had gifts the structures did not accommodate found other ways — some found them, some did not. What the village built was durable. What it cost is harder to count: it is the sum of what was quietly set aside, year after year, in the name of holding things together. Some of that cost was worth paying. The village will spend a long time deciding which part.",
+    C:"The gift was trusted when it mattered most. The fractures that opened because of it did not close quickly — some never fully closed. What the village built was alive. What it cost is harder to count: it is the sum of what was broken in people who had given faithful service and were told, in the end, that faithfulness was not enough. Some of that cost was worth paying. The village will spend a long time deciding which part.",
+  },
+};
+
+const LEVEL_LABELS={1:"Decision 1 — The Accountant's Chair",2:"Decision 2 — The Wandering Scholar",3:"Decision 3 — The Healer's Successor",4:"Decision 4 — The Grain in the Dry Season",5:"Decision 5 — The Child With No Family",6:"Decision 6 — The Elder's Charter"};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let S={};
+function initSession(){
+  const flip={};
+  [1,2,3,4,5,6].forEach(l=>{flip[l]=Math.random()<0.5;});
+  S.choices=S.choices||{};
+  S.flip=flip;
+  S.inferenceAnswer=null;
+  S.inferencePattern=null;
+  S.changeTarget=null;
+  S.fbQ1='';S.fbQ2='';S.fbQ3='';S.fbFree='';
+}
+function fullInit(){
+  S={screen:0,hasReset:false,run1:null,demoGender:'',demoAge:'',demoEdu:'',choices:{},flip:{},inferenceAnswer:null,inferencePattern:null,changeTarget:null,fbQ1:'',fbQ2:'',fbQ3:'',fbFree:''};
+  initSession();
+}
+fullInit();
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function tCount(){return [1,2,3,4,5,6].filter(l=>S.choices[l]==='T').length;}
+function cCount(){return [1,2,3,4,5,6].filter(l=>S.choices[l]==='C').length;}
+function oKey(){const m=['nowall','flourish','leans_c','argues','leans_t','orderly','fortress'];return m[tCount()]||'argues';}
+function choiceStr(){return [1,2,3,4,5,6].map(l=>S.choices[l]||'?').join('');}
+const _ks=Math.random()<0.5?0:1;
+function pickKural(key){const a=KURALS[key];return a[_ks%a.length];}
+
+function infPat(){
+  const c=[1,2,3].map(l=>S.choices[l]||'');
+  const t=c.filter(x=>x==='T').length;
+  if(t===3)return'ttt'; if(t===0)return'ccc'; if(t>=2)return'leans_t'; return'leans_c';
+}
+
+function midpointReflection(){
+  if(!S.inferenceAnswer||!S.inferencePattern)return'';
+  const second=[4,5,6].map(l=>S.choices[l]||'').join('');
+  const tIn2=second.split('T').length-1;
+  const p=S.inferencePattern,a=S.inferenceAnswer;
+  let m='';
+  if(a==='no'){
+    if((p==='ttt'||p==='leans_t')&&tIn2>=2)m="Your village said it had misread you. Then you chose tradition twice more in three decisions. The village had read you correctly. You had not yet read yourself.";
+    else if((p==='ccc'||p==='leans_c')&&tIn2<=1)m="Your village said it had misread you. Then you chose change twice more in three decisions. The village had read you correctly. You had not yet read yourself.";
+    else m="You said the village had misread you — and then you changed course. The question is whether you changed because you meant to, or because being seen made you self-conscious.";
+  } else if(a==='yes'){
+    if((p==='ttt'||p==='leans_t')&&tIn2>=2)m="Your village named what it saw. You confirmed it. Then you continued in the same direction. Consistency is not always wisdom, but it is at least honesty.";
+    else if((p==='ccc'||p==='leans_c')&&tIn2<=1)m="Your village named what it saw. You confirmed it. Then you continued in the same direction. Consistency is not always wisdom, but it is at least honesty.";
+    else m="You agreed with your village's reading — and then changed direction in the second half. Either you changed your mind, or the harder decisions revealed something the first three did not.";
+  } else {
+    m="You were still deciding what kind of elder you were when your village asked. Your second half suggests: "+(tIn2>=2?"someone who leans toward what has been proven.":tIn2<=1?"someone who leans toward what might be.":"someone who is still deciding.");
+  }
+  return m;
+}
+
+function saveRun1(){
+  if(!S.hasReset){
+    S.run1={key:oKey(),label:OUTCOMES[oKey()].label,scores:{...OUTCOMES[oKey()].scores},tCount:tCount(),cCount:cCount()};
+  }
+}
+
+function shareText(){
+  const o=OUTCOMES[oKey()],p=PORTRAITS[oKey()],sc=o.scores;
+  return `I played *"Tradition vs Change"* — a game about wisdom, tradition and change.\n\nMy village: *${o.label}*\nMy portrait: *${p.title}*\n(${tCount()} Tradition · ${cCount()} Change)\n\nVillage scores:\n🏛️ Order: ${sc.order}%\n❤️ Happiness: ${sc.happiness}%\n🌟 Wisdom: ${sc.wisdom}%\n\nPlay it here: ${GAME_URL}`;
+}
+
+function runComparison(){
+  if(!S.hasReset||!S.run1)return'';
+  const r1=S.run1,r2key=oKey(),r2=OUTCOMES[r2key];
+  const changed=[1,2,3,4,5,6].filter(l=>S.run1.choices&&S.run1.choices[l]&&S.choices[l]!==S.run1.choices[l]).length;
+  let cText='';
+  if(r1.key===r2key)cText=`<p class="muted" style="font-size:.84rem;margin-top:.6rem">Different scenarios, same destination. That tells you something about how you think.</p>`;
+  else cText=`<p class="muted" style="font-size:.84rem;margin-top:.6rem">Different scenarios, different destination. ${changed>0?'Your choices changed in '+changed+' of 6 decisions.':'Your choices were the same — the different scenarios led somewhere different.'}</p>`;
+  return `<div class="tag" style="margin-bottom:.6rem">This Play vs Last Play</div>
+  <div class="run-compare">
+    <div class="run-card"><div class="run-card-label">First play</div><div class="run-card-title">${r1.label}</div><div class="run-card-scores">🏛️ ${r1.scores.order}% · ❤️ ${r1.scores.happiness}% · 🌟 ${r1.scores.wisdom}%</div></div>
+    <div class="run-card"><div class="run-card-label">This play</div><div class="run-card-title">${r2.label}</div><div class="run-card-scores">🏛️ ${r2.scores.order}% · ❤️ ${r2.scores.happiness}% · 🌟 ${r2.scores.wisdom}%</div></div>
+  </div>${cText}<hr>`;
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function go(n){
+  track('screen_view',{screen_name:'screen_'+n});
+  const card=document.getElementById('card');
+  card.classList.add('fade-out');
+  setTimeout(()=>{S.screen=n;render();card.classList.remove('fade-out');window.scrollTo(0,0);},200);
+}
+
+// ── COMPONENTS ────────────────────────────────────────────────────────────────
+function topbar(showBack,backTo,showProgress,lvl){
+  const back=showBack?`<button class="btn-small" onclick="go(${backTo})">← Back</button>`:`<div></div>`;
+  const prog=showProgress?`<div class="progress"><span style="font-size:.6rem;color:var(--faint);letter-spacing:.12em;margin-right:3px">DECISIONS</span>${[1,2,3,4,5,6].map(i=>`<div class="dot${i<lvl?' done':i===lvl?' active':''}"></div>`).join('')}</div>`:`<div></div>`;
+  const badge=`<div class="topbar-right"><span class="v2-badge">V2</span>${S.hasReset?`<span class="replay-mark" title="Second play">↺</span>`:''}</div>`;
+  return `<div class="topbar">${back}${showProgress?prog:badge}${showProgress?badge:prog}</div>`;
+}
+
+function scoreBars(scores){
+  const bar=(icon,label,val,color)=>`<div class="score-bar"><div class="score-row"><span>${icon} ${label}</span><span style="color:var(--muted)">${val}%</span></div><div class="score-track"><div class="score-fill" style="width:${val}%;background:${color}"></div></div></div>`;
+  return bar('🏛️','Village Order',scores.order,'#b8860b')+bar('❤️','Human Happiness',scores.happiness,'#c0392b')+bar('🌟','Wisdom',scores.wisdom,'#2e7d5e');
+}
+
+function advisorCard(type,emoji,name,role,quote){
+  return `<div class="advisor-card ${type}"><div class="advisor-header"><div class="advisor-emoji">${emoji}</div><div><div class="advisor-name ${type}">${name}</div><div class="advisor-role ${type}">${role}</div></div></div><div class="advisor-quote ${type}">"${quote}"</div></div>`;
+}
+
+function kuralBox(key){
+  const k=pickKural(key);
+  return `<div class="kural-box"><div class="kural-number">Thirukkural ${k.number}</div><div class="kural-tamil">${k.tamil.replace(/\n/g,'<br>')}</div><div class="kural-roman">${k.roman.replace(/\n/g,'<br>')}</div><div class="kural-english">${k.english}</div></div>`;
+}
+
+// ── SCREENS ───────────────────────────────────────────────────────────────────
+function sTitle(){
+  return `${topbar(false,0,false,0)}
+  <div style="text-align:center">
+    <div class="tag">The Village of Semmai Nagar · Version 2</div>
+    <h1>Tradition vs Change</h1>
+    <div style="color:var(--muted);font-size:.95rem;margin-bottom:.2rem;font-style:italic">What's your choice?</div>
+    <div style="color:var(--faint);font-size:.76rem;margin-bottom:1.6rem">A story of order, talent, and the cost of every answer</div>
+    <div class="note-box" style="text-align:left"><p class="muted" style="margin:0">You are about to become the elder of a village. People will bring you their hardest problems. Two wise advisors will offer you genuinely different counsel. You will make six decisions. The village will remember every one. Every choice has consequences. Some you will see immediately. Some only a generation later.</p></div>
+    <button class="btn-primary" onclick="go(21)">Enter the Village →</button>
+  </div>`;
+}
+
+function sDemo(){
+  return `${topbar(true,0,false,0)}
+  <div class="tag">Before You Begin</div>
+  <h2>A little about you</h2>
+  <p class="muted" style="margin-bottom:1.1rem">All optional. This helps understand how different people make different decisions. Your answers are never shared publicly.</p>
+  <div class="demo-form">
+    <div class="demo-field"><label>Gender</label>
+      <select id="dg" onchange="S.demoGender=this.value"><option value="">— prefer not to say —</option><option>Male</option><option>Female</option><option>Non-binary</option></select></div>
+    <div class="demo-field"><label>Age group</label>
+      <select id="da" onchange="S.demoAge=this.value"><option value="">— prefer not to say —</option><option>Under 18</option><option>18–25</option><option>26–35</option><option>36–45</option><option>46–55</option><option>56 and above</option></select></div>
+    <div class="demo-field"><label>Education</label>
+      <select id="de" onchange="S.demoEdu=this.value"><option value="">— prefer not to say —</option><option>Basic schooling (10th or 12th)</option><option>Graduate</option><option>Post Graduate</option><option>PhD</option></select></div>
+  </div>
+  <button class="btn-primary" onclick="go(1)">Continue →</button>`;
+}
+
+function sVillage(){
+  const fams=[{i:'🏺',n:'Potter Family',r:'Clay, vessels, tools'},{i:'⚔️',n:'Warrior Family',r:'Guard, strength, protection'},{i:'📜',n:'Teacher Family',r:'Knowledge, records, accounts'},{i:'🌿',n:'Healer Family',r:'Medicine, herbs, care'},{i:'🌾',n:'Farmer Family',r:'Grain, harvest, the commons'}];
+  return `${topbar(true,21,false,0)}
+  <div class="tag">Your Village</div>
+  <h1>Semmai Nagar</h1>
+  <p>Semmai Nagar is a village in ancient Tamil Nadu — five families, one river, one market, one set of traditions going back further than anyone can remember.</p>
+  <div class="family-grid">
+    ${fams.map(f=>`<div class="family-card"><div class="family-icon">${f.i}</div><div class="family-name">${f.n}</div><div class="family-role">${f.r}</div></div>`).join('')}
+    <div class="family-card" style="background:var(--order-bg);border-color:var(--order-border)"><div class="family-icon">👤</div><div class="family-name" style="color:var(--order-text)">You — The Elder</div><div class="family-role">Newly appointed. Decisions begin now.</div></div>
+  </div>
+  <p class="muted">Each family has always done what their family does. That is how the village has worked for generations. But things are changing — and the hardest problems have found their way to your door.</p>
+  <button class="btn-primary" onclick="go(2)">Meet your advisors →</button>`;
+}
+
+function sAdvisors(){
+  return `${topbar(true,1,false,0)}
+  <div class="tag">Your Advisors</div>
+  <h1>Two Voices. Both Wise. Both Costly.</h1>
+  <p class="muted" style="margin-bottom:1rem">Every decision you face, two advisors will speak. Listen to both before you decide.</p>
+  ${advisorCard('order','👵','Neethi Paati','Tradition','Every family has its duty. When everyone follows their role, the village runs smoothly. Changing roles creates confusion — and confusion becomes suffering.')}
+  ${advisorCard('talent','👴','Arivu Thaatha','Change',"A person's ability is a gift. When talent is wasted because of birth, the whole village suffers. Refusing a gift is like refusing rain because it fell on the wrong field.")}
+  <div class="note-box"><p class="muted" style="margin:0;font-size:.82rem">Both advisors are answering something real. Both paths carry a cost. The cost of one choice is not the absence of cost — it is a different cost, arriving at a different time.</p></div>
+  <button class="btn-primary" onclick="go(3)">Begin — First Decision →</button>`;
+}
+
+function sScenario(level,nextScreen,backTo){
+  const sc=SCENARIOS[level],chosen=S.choices[level],flip=S.flip[level];
+  let echo='';
+  if(sc.echoFrom&&S.choices[sc.echoFrom]){
+    const txt=S.choices[sc.echoFrom]==='T'?sc.echoIfT:sc.echoIfC;
+    echo=`<div class="echo-box"><div class="echo-tag">↩ Consequence from Decision ${sc.echoFrom}</div><div class="echo-text">${txt}</div></div>`;
+  }
+  const karna=sc.isKarna?`<div class="karna-alert">⚡ ${sc.karnaNote}</div>`:'';
+  const confirm=chosen?`<button class="btn-primary" onclick="go(${nextScreen})">Confirm this decision →</button>`:'';
+  const btnT=`<button class="choice-btn ${chosen==='T'?'sel-order':''}" onclick="pick(${level},'T')"><div class="choice-type">⚖  Tradition</div><div class="choice-label">${sc.choiceT.label}</div><div class="choice-sub">${sc.choiceT.sub}</div></button>`;
+  const btnC=`<button class="choice-btn ${chosen==='C'?'sel-talent':''}" onclick="pick(${level},'C')"><div class="choice-type">✦  Change</div><div class="choice-label">${sc.choiceC.label}</div><div class="choice-sub">${sc.choiceC.sub}</div></button>`;
+  return `${topbar(level>1,backTo,true,level)}
+  ${echo}
+  <div class="tag">Decision ${level} of 6${sc.isKarna?' · ⚡':''}</div>
+  <h2>${sc.title}</h2>
+  <div class="setup-box"><p class="setup-text">${sc.setup}</p></div>
+  <p>${sc.scenario}</p>
+  ${karna}
+  <hr>
+  ${advisorCard('order','👵','Neethi Paati','Tradition',sc.neethi)}
+  ${advisorCard('talent','👴','Arivu Thaatha','Change',sc.arivu)}
+  <hr>
+  <div class="tag" style="margin-bottom:.6rem">Your Decision</div>
+  ${flip?btnC+btnT:btnT+btnC}
+  ${confirm}`;
+}
+function pick(level,choice){S.choices[level]=choice;render();}
+
+function sFeedback(level,nextLabel,nextScreen,backTo){
+  const c=S.choices[level],fb=FEEDBACK[level][c],isT=c==='T';
+  return `${topbar(true,backTo,true,level)}
+  <div class="tag">Your Village Reacts — Decision ${level}</div>
+  <h2 style="color:${isT?'var(--order-text)':'var(--talent-text)'}">${fb.title}</h2>
+  <p>${fb.body}</p>
+  <div class="note-box"><p class="muted" style="margin:0">Your village has noted your decision. Some consequences will appear soon. Others will take longer. Keep watching.</p></div>
+  <button class="btn-primary" onclick="go(${nextScreen})">${nextLabel}</button>`;
+}
+
+function sInference(){
+  S.inferencePattern=infPat();
+  const inf=INFERENCE[S.inferencePattern]||INFERENCE['leans_t'];
+  return `${topbar(false,8,true,3)}
+  <div class="tag">Your Village Has Something to Say — Halfway</div>
+  <h1>Your village has been watching.</h1>
+  <p class="muted" style="margin-bottom:1rem">You have made three decisions. Your village thinks it knows what kind of elder you are becoming. See if it is right.</p>
+  <div class="inference-box">
+    <div class="inference-icon">${inf.icon}</div>
+    <div class="inference-label">${inf.label}</div>
+    <div class="inference-desc">${inf.desc}</div>
+    <div class="inference-btns">
+      <button class="btn-secondary" style="width:auto;margin-top:0;padding:.5rem 1rem;font-size:.82rem" onclick="confInf('yes')">Yes — that is my village</button>
+      <button class="btn-secondary" style="width:auto;margin-top:0;padding:.5rem 1rem;font-size:.82rem" onclick="confInf('maybe')">Not exactly — still deciding</button>
+      <button class="btn-secondary" style="width:auto;margin-top:0;padding:.5rem 1rem;font-size:.82rem" onclick="confInf('no')">No — they have misread me</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.76rem;text-align:center">Three more decisions remain. Your village is still being built.</p>`;
+}
+function confInf(a){S.inferenceAnswer=a;go(10);}
+
+function sFinal(){
+  const o=OUTCOMES[oKey()];
+  saveRun1();
+  return `${topbar(false,15,false,0)}
+  ${runComparison()}
+  <div class="tag">Five Years Later — Final State</div>
+  <h2>${o.label}</h2>
+  <p>${o.desc}</p>
+  <hr>
+  <div class="tag" style="margin-bottom:.75rem">Your Village Scores</div>
+  ${scoreBars(o.scores)}
+  <div class="outcome-box"><p class="outcome-reflection">"${o.reflection}"</p></div>
+  <hr>
+  <p class="muted" style="font-size:.86rem;margin-bottom:.4rem">What would you like to do next?</p>
+  <button class="btn-primary" onclick="go(22)">See your village in full →</button>
+  <button class="btn-secondary" onclick="go(18)">Go straight to my Wisdom Portrait →</button>
+  <button class="btn-secondary" onclick="go(25)">Review my decisions first →</button>`;
+}
+
+function sRealVillage(){
+  const para=[1,2,3,4,5,6].map(l=>REAL[l][S.choices[l]]||'').join(' ');
+  return `${topbar(true,16,false,0)}
+  <div class="tag">Your Village — In Full</div>
+  <h2>Not a category. Not an average.</h2>
+  <p class="muted" style="margin-bottom:1rem"><em>This is the specific village that your six decisions built.</em></p>
+  <div class="real-para">${para}</div>
+  <div class="note-box"><p class="muted" style="margin:0;font-size:.84rem">No two elders build the same village. Somewhere, another elder made all six decisions differently — and their village reads nothing like this one.<br><br>Your choice string: <strong style="letter-spacing:.12em">${choiceStr()}</strong> &nbsp;(${tCount()}T · ${cCount()}C)</p></div>
+  <button class="btn-primary" onclick="go(17)">See your village thirty years from now →</button>
+  <button class="btn-secondary" onclick="go(18)">Go to my Wisdom Portrait →</button>`;
+}
+
+function sThirtyYear(){
+  const paras=[1,2,3,4,5,6].map(l=>THIRTY[l][S.choices[l]]||'').join('\n\n');
+  const rows=paras.split('\n\n').map(p=>`<p style="margin-bottom:1rem">${p}</p>`).join('');
+  return `${topbar(true,22,false,0)}
+  <div class="tag">Thirty Years Later</div>
+  <h2>The decisions you made as elder have had time to become consequences, then habits, then history.</h2>
+  <div class="time-box" style="margin-bottom:1.2rem">
+    <div class="time-tag">🕰 Your Village — Thirty Years On</div>
+    <div class="time-text">${rows}</div>
+  </div>
+  <div class="note-box"><p class="muted" style="margin:0;font-size:.84rem;font-style:italic">The advisors have both been proven right, and both proven costly. That was always true. It just takes thirty years to see it clearly.</p></div>
+  <button class="btn-primary" onclick="go(18)">See my Wisdom Portrait →</button>`;
+}
+
+function sPortrait(){
+  const key=oKey(),p=PORTRAITS[key],o=OUTCOMES[key];
+  const icons={fortress:'🏛️',orderly:'🏛️',leans_t:'⚖️',argues:'⚖️',leans_c:'✦',flourish:'✦',nowall:'✦'};
+  const wa=encodeURIComponent(shareText());
+  track('portrait_reached',{portrait:key,choice_string:choiceStr(),outcome:o.label,t_count:tCount(),c_count:cCount(),demo_gender:S.demoGender||'—',demo_age:S.demoAge||'—',demo_education:S.demoEdu||'—'});
+  const mirror=midpointReflection();
+  const mirrorHtml=mirror?`<div class="mirror-box"><div class="mirror-tag">🪞 Your Midpoint Mirror</div><div class="mirror-text">${mirror}</div></div>`:'';
+  const resetBtn=!S.hasReset?`<button class="btn-secondary" onclick="resetGame()">Play again with different decisions →</button>`:'';
+  return `${topbar(false,16,false,0)}
+  <div class="tag">Your Wisdom Portrait</div>
+  <div class="portrait-icon">${icons[key]}</div>
+  <h1 style="text-align:center;margin-bottom:.2rem">${p.title}</h1>
+  <span class="portrait-count">${tCount()} Tradition · ${cCount()} Change</span>
+  <p>${p.desc}</p>
+  ${mirrorHtml}
+  ${kuralBox(key)}
+  <hr>
+  <p class="muted" style="font-size:.84rem;margin-bottom:.3rem">Share your result and invite others to play:</p>
+  <a class="btn-wa" href="https://wa.me/?text=${wa}" target="_blank" onclick="track('share_whatsapp',{portrait:'${key}',outcome:'${o.label}'})">📲 Share on WhatsApp</a>
+  <button class="btn-secondary" onclick="go(19)">See all seven possible villages →</button>
+  <button class="btn-secondary" onclick="go(20)">Send feedback to the creator →</button>
+  <hr>
+  ${resetBtn}`;
+}
+
+function sAllOutcomes(){
+  const myKey=oKey();
+  const order=['fortress','orderly','leans_t','argues','leans_c','flourish','nowall'];
+  const cards=order.map(k=>{
+    const o=OUTCOMES[k],isMine=k===myKey;
+    return `<div class="outcome-card ${isMine?'mine':''}">
+      <div class="outcome-card-header"><div class="outcome-card-title">${o.icon} ${o.label}</div>${isMine?'<span class="outcome-mine-badge">Your Village</span>':''}</div>
+      <div class="outcome-card-desc">${o.desc}</div>
+      <div class="outcome-mini-scores"><span class="mini-score">🏛️ Order ${o.scores.order}%</span><span class="mini-score">❤️ Happiness ${o.scores.happiness}%</span><span class="mini-score">🌟 Wisdom ${o.scores.wisdom}%</span></div>
+    </div>`;
+  }).join('');
+  return `${topbar(true,18,false,0)}
+  <div class="tag">Seven Villages. One Question.</div>
+  <h2 style="font-style:italic;color:var(--muted);font-size:1.05rem;margin-bottom:1.1rem">"Seven elders walked into the same village. They built seven different things. Which would you have wanted to live in?"</h2>
+  <div class="outcomes-grid">${cards}</div>
+  <div class="note-box"><p class="muted" style="margin:0;font-size:.82rem">Your village is highlighted. None of the seven is the right answer. Each is the honest result of a different set of values — consistently held.</p></div>
+  <button class="btn-primary" onclick="go(18)">Back to my Wisdom Portrait →</button>`;
+}
+
+function sReview(){
+  const items=[1,2,3,4,5,6].map(l=>{
+    const c=S.choices[l];if(!c)return'';
+    const sc=SCENARIOS[l],fb=FEEDBACK[l][c],isT=c==='T';
+    return `<div class="review-item"><div class="review-level">${LEVEL_LABELS[l]}</div><div class="review-title">${sc.title}</div><span class="review-badge ${isT?'order':'talent'}">${isT?'⚖ Tradition':'✦ Change'} — ${isT?sc.choiceT.label:sc.choiceC.label}</span><div class="review-outcome">${fb.title} ${fb.body}</div></div>`;
+  }).join('');
+  return `${topbar(true,16,false,0)}
+  <div class="tag">Your Decisions — Read Only</div>
+  <h2>All six decisions</h2>
+  <p class="muted" style="margin-bottom:1rem">Here is what you decided and what happened each time.</p>
+  ${items}
+  <hr>
+  <button class="btn-primary" onclick="go(22)">See your village in full →</button>
+  <button class="btn-secondary" onclick="go(23)">Change one decision and see what might have been →</button>`;
+}
+
+function sChange(){
+  const items=[1,2,3,4,5,6].map(l=>{
+    const c=S.choices[l],fb=FEEDBACK[l][c],isT=c==='T',sel=S.changeTarget===l;
+    return `<button class="change-btn ${sel?'selected':''}" onclick="setTgt(${l})"><div class="change-level">${LEVEL_LABELS[l]}</div><div class="change-summary">You chose: <strong style="color:${isT?'var(--order-text)':'var(--talent-text)'}">${isT?'⚖ Tradition':'✦ Change'}</strong> — ${fb.title}</div></button>`;
+  }).join('');
+  const cont=S.changeTarget?`<button class="btn-primary" onclick="go(24)">Show me what would have happened →</button>`:'';
+  return `${topbar(true,25,false,0)}
+  <div class="tag">Looking Back</div>
+  <h2>Which one decision would you change?</h2>
+  <p class="muted" style="margin-bottom:1rem">Select the decision you would most like to revisit.</p>
+  ${items}
+  ${cont}
+  <button class="btn-secondary" onclick="go(18)">Skip — go to my Wisdom Portrait →</button>`;
+}
+function setTgt(l){S.changeTarget=l;render();}
+
+function sAltPath(){
+  const l=S.changeTarget;if(!l){go(18);return'';}
+  const orig=S.choices[l],alt=orig==='T'?'C':'T';
+  const oFb=FEEDBACK[l][orig],aFb=FEEDBACK[l][alt];
+  return `${topbar(true,23,false,0)}
+  <div class="tag">The Other Path — Decision ${l}</div>
+  <h2>What if you had chosen differently?</h2>
+  <div class="alt-box original"><div class="alt-label">What you chose</div><div class="alt-title">${oFb.title}</div><div class="alt-body">${oFb.body}</div></div>
+  <div class="alt-box alternate"><div class="alt-label">What would have happened instead</div><div class="alt-title">${aFb.title}</div><div class="alt-body">${aFb.body}</div></div>
+  <div class="note-box">Notice that the other path also had a cost. It was not simply better — it was <em>differently</em> costly. This is the village's deepest lesson: every answer has a price. Wisdom is not finding the answer without a price. It is knowing which price you are willing to pay — and why.</div>
+  <button class="btn-primary" onclick="go(18)">See my Wisdom Portrait →</button>`;
+}
+
+function sFeedbackCreator(){
+  return `${topbar(true,18,false,0)}
+  <div class="tag">Send Feedback to Creator</div>
+  <h2>Did this game make you think?</h2>
+  <p class="muted" style="margin-bottom:1.1rem">Your answers go directly to Pa. Sankar via WhatsApp. All fields are optional.</p>
+  <div class="feedback-q"><label>Which decision felt hardest?</label>
+    <select id="fq1" onchange="S.fbQ1=this.value"><option value="">— choose —</option><option>Decision 1 — The Accountant's Chair</option><option>Decision 2 — The Wandering Scholar</option><option>Decision 3 — The Healer's Successor</option><option>Decision 4 — The Grain in the Dry Season</option><option>Decision 5 — The Child With No Family</option><option>Decision 6 — The Elder's Charter</option></select></div>
+  <div class="feedback-q"><label>What did the game make you feel?</label>
+    <select id="fq2" onchange="S.fbQ2=this.value"><option value="">— choose —</option><option>It made me question my own assumptions</option><option>I felt the tension between both advisors</option><option>I found myself always agreeing with one advisor</option><option>The consequences surprised me</option><option>I wanted more time to think before deciding</option></select></div>
+  <div class="feedback-q"><label>Would you recommend this game?</label>
+    <select id="fq3" onchange="S.fbQ3=this.value"><option value="">— choose —</option><option>Yes — to everyone</option><option>Yes — to teachers and educators</option><option>Yes — to parents with children</option><option>Yes — to people in leadership roles</option><option>Not sure yet — need to think more</option></select></div>
+  <div class="feedback-q"><label>Anything else you want to say?</label>
+    <textarea id="fqFree" placeholder="Write freely — what you felt, what surprised you, what you would change…" onchange="S.fbFree=this.value" oninput="S.fbFree=this.value"></textarea></div>
+  <button class="btn-wa" onclick="sendFeedback()">📲 Send my feedback via WhatsApp</button>
+  <button class="btn-secondary" onclick="go(18)">Skip — back to my Portrait →</button>`;
+}
+
+function sendFeedback(){
+  const key=oKey(),p=PORTRAITS[key],o=OUTCOMES[key],sc=o.scores;
+  const q1=S.fbQ1||'—',q2=S.fbQ2||'—',q3=S.fbQ3||'—';
+  const demo=`${S.demoGender||'—'} · ${S.demoAge||'—'} · ${S.demoEdu||'—'}`;
+  const free=S.fbFree?`\n\nIn their own words:\n"${S.fbFree}"`:'';
+  const msg=`*Tradition vs Change — Player Feedback*\n\nVillage: ${o.label} | Portrait: ${p.title}\nChoice sequence: ${choiceStr()} (${tCount()}T · ${cCount()}C)\nOrder ${sc.order}% · Happiness ${sc.happiness}% · Wisdom ${sc.wisdom}%\n\nDemographics: ${demo}\n\nHardest decision: ${q1}\nWhat I felt: ${q2}\nWould recommend: ${q3}${free}`;
+  track('feedback_sent',{portrait:key,outcome:o.label});
+  window.open(`https://wa.me/${waNum()}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function resetGame(){
+  S.run1={key:oKey(),label:OUTCOMES[oKey()].label,scores:{...OUTCOMES[oKey()].scores},choices:{...S.choices},tCount:tCount(),cCount:cCount()};
+  S.hasReset=true;
+  S.choices={};
+  initSession();
+  go(1);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render(){
+  let h='';
+  switch(S.screen){
+    case 0:  h=sTitle();   break;
+    case 21: h=sDemo();    break;
+    case 1:  h=sVillage(); break;
+    case 2:  h=sAdvisors();break;
+    case 3:  h=sScenario(1,4,2);   break;
+    case 4:  h=sFeedback(1,'Continue →',5,3); break;
+    case 5:  h=sScenario(2,6,4);   break;
+    case 6:  h=sFeedback(2,'Continue →',7,5); break;
+    case 7:  h=sScenario(3,8,6);   break;
+    case 8:  h=sFeedback(3,'Your village has something to say →',9,7); break;
+    case 9:  h=sInference();break;
+    case 10: h=sScenario(4,11,9);  break;
+    case 11: h=sFeedback(4,'Continue →',12,10);break;
+    case 12: h=sScenario(5,13,11); break;
+    case 13: h=sFeedback(5,'Continue →',14,12);break;
+    case 14: h=sScenario(6,15,13); break;
+    case 15: h=sFeedback(6,'See the final state of your village →',16,14);break;
+    case 16: h=sFinal();   break;
+    case 22: h=sRealVillage();break;
+    case 17: h=sThirtyYear();break;
+    case 18: h=sPortrait();break;
+    case 19: h=sAllOutcomes();break;
+    case 25: h=sReview();  break;
+    case 23: h=sChange();  break;
+    case 24: h=sAltPath(); break;
+    case 20: h=sFeedbackCreator();break;
+    default: h=sTitle();
+  }
+  document.getElementById('card').innerHTML=h;
+}
+
+render();
+</script>
+</body>
+</html>
